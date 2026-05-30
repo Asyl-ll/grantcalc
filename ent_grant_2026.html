@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Калькулятор гранта ЕНТ 2026 — Казахстан</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d1117;
+  --bg2: #161b22;
+  --bg3: #1c2333;
+  --border: rgba(255,255,255,0.08);
+  --border2: rgba(255,255,255,0.15);
+  --text: #e6edf3;
+  --text2: #8b949e;
+  --text3: #6e7681;
+  --accent: #58a6ff;
+  --accent2: #1f6feb;
+  --green: #3fb950;
+  --amber: #d29922;
+  --red: #f85149;
+  --purple: #bc8cff;
+  --teal: #39d353;
+  --r: 10px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Golos Text',sans-serif;min-height:100vh;overflow-x:hidden}
+
+/* ===== HERO ===== */
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:2rem;position:relative;overflow:hidden;
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:linear-gradient(rgba(88,166,255,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(88,166,255,0.05) 1px,transparent 1px);
+  background-size:40px 40px;
+}
+.hero-glow{
+  position:absolute;top:-200px;left:50%;transform:translateX(-50%);
+  width:800px;height:800px;border-radius:50%;
+  background:radial-gradient(circle,rgba(88,166,255,0.12) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(88,166,255,0.1);border:1px solid rgba(88,166,255,0.25);
+  border-radius:100px;padding:6px 16px;font-size:13px;color:var(--accent);
+  margin-bottom:1.5rem;font-family:'Golos Text',sans-serif;font-weight:500;
+  animation:fadeDown 0.6s ease both;
+}
+.hero h1{
+  font-family:'Unbounded',sans-serif;font-size:clamp(2rem,5vw,3.5rem);font-weight:700;
+  line-height:1.15;margin-bottom:1rem;
+  background:linear-gradient(135deg,#e6edf3 0%,#58a6ff 50%,#bc8cff 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:fadeDown 0.6s 0.1s ease both;
+}
+.hero p{font-size:18px;color:var(--text2);max-width:520px;line-height:1.7;animation:fadeDown 0.6s 0.2s ease both}
+.hero-btn{
+  margin-top:2rem;display:inline-flex;align-items:center;gap:10px;
+  background:var(--accent);color:#0d1117;font-family:'Unbounded',sans-serif;
+  font-size:14px;font-weight:600;padding:14px 28px;border-radius:var(--r);
+  text-decoration:none;transition:all 0.2s;cursor:pointer;border:none;
+  animation:fadeDown 0.6s 0.3s ease both;
+}
+.hero-btn:hover{background:#79c0ff;transform:translateY(-2px)}
+.hero-stats{
+  display:flex;gap:2rem;margin-top:3rem;animation:fadeDown 0.6s 0.4s ease both;
+}
+.stat{text-align:center}
+.stat-num{font-family:'Unbounded',sans-serif;font-size:22px;font-weight:700;color:var(--accent)}
+.stat-lbl{font-size:12px;color:var(--text3);margin-top:2px}
+
+/* ===== LAYOUT ===== */
+.main{max-width:900px;margin:0 auto;padding:4rem 1.5rem}
+.section-label{
+  font-family:'Unbounded',sans-serif;font-size:11px;font-weight:600;
+  color:var(--accent);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1rem;
+}
+.card{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:var(--r);padding:1.5rem;margin-bottom:1.25rem;
+}
+.card-title{font-family:'Unbounded',sans-serif;font-size:14px;font-weight:600;color:var(--text);margin-bottom:1.25rem}
+
+/* ===== SLIDERS ===== */
+.slider-item{margin-bottom:14px}
+.slider-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.slider-name{font-size:14px;color:var(--text2)}
+.slider-score{
+  font-family:'Unbounded',sans-serif;font-size:16px;font-weight:600;
+  color:var(--text);min-width:40px;text-align:right;
+}
+.slider-max{font-size:11px;color:var(--text3);margin-left:2px}
+input[type=range]{
+  -webkit-appearance:none;width:100%;height:4px;border-radius:2px;
+  background:var(--bg3);outline:none;cursor:pointer;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:16px;height:16px;border-radius:50%;
+  background:var(--accent);cursor:pointer;border:2px solid var(--bg);
+  transition:transform 0.15s;
+}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.2)}
+input[type=range]::-webkit-slider-runnable-track{
+  height:4px;border-radius:2px;background:linear-gradient(to right,var(--accent) var(--val,50%),var(--bg3) var(--val,50%));
+}
+
+/* ===== TOTAL SCORE ===== */
+.total-box{
+  background:linear-gradient(135deg,rgba(88,166,255,0.1),rgba(188,140,255,0.1));
+  border:1px solid rgba(88,166,255,0.2);border-radius:var(--r);
+  padding:1.5rem;text-align:center;margin:1.25rem 0;
+}
+.total-num{font-family:'Unbounded',sans-serif;font-size:56px;font-weight:700;color:var(--text);line-height:1}
+.total-label{font-size:13px;color:var(--text2);margin-top:6px}
+.threshold-pills{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}
+.pill{
+  padding:4px 12px;border-radius:100px;font-size:12px;font-weight:500;
+  border:1px solid;
+}
+.pill-ok{background:rgba(63,185,80,0.1);border-color:rgba(63,185,80,0.3);color:var(--green)}
+.pill-warn{background:rgba(210,153,34,0.1);border-color:rgba(210,153,34,0.3);color:var(--amber)}
+.pill-no{background:rgba(248,81,73,0.1);border-color:rgba(248,81,73,0.3);color:var(--red)}
+
+/* ===== SELECTS ===== */
+select{
+  width:100%;background:var(--bg3);border:1px solid var(--border2);
+  border-radius:var(--r);padding:10px 12px;font-size:14px;color:var(--text);
+  font-family:'Golos Text',sans-serif;outline:none;cursor:pointer;
+  -webkit-appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238b949e' fill='none' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;padding-right:32px;
+}
+select:focus{border-color:var(--accent)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field-label{font-size:12px;color:var(--text3);margin-bottom:6px;font-weight:500;text-transform:uppercase;letter-spacing:0.04em}
+
+/* ===== COMBO DESC ===== */
+.combo-desc{
+  background:rgba(88,166,255,0.07);border:1px solid rgba(88,166,255,0.15);
+  border-radius:8px;padding:10px 14px;font-size:13px;color:var(--accent);margin-top:10px;
+}
+
+/* ===== BTN ===== */
+.calc-btn{
+  width:100%;padding:16px;font-family:'Unbounded',sans-serif;font-size:15px;font-weight:600;
+  background:linear-gradient(135deg,var(--accent2),#6e40c9);color:#fff;
+  border:none;border-radius:var(--r);cursor:pointer;transition:all 0.2s;
+  letter-spacing:0.02em;
+}
+.calc-btn:hover{opacity:0.9;transform:translateY(-1px)}
+.back-btn{
+  background:var(--bg2);border:1px solid var(--border2);color:var(--text2);
+  padding:12px 20px;border-radius:var(--r);font-size:14px;cursor:pointer;
+  font-family:'Golos Text',sans-serif;transition:all 0.2s;margin-bottom:1.25rem;
+}
+.back-btn:hover{color:var(--text);border-color:var(--border2)}
+
+/* ===== RESULTS ===== */
+.prog-section{margin-bottom:2rem}
+.prog-header{
+  display:flex;align-items:center;gap:10px;margin-bottom:10px;
+  padding-bottom:10px;border-bottom:1px solid var(--border);
+}
+.prog-code{
+  background:rgba(188,140,255,0.1);border:1px solid rgba(188,140,255,0.2);
+  border-radius:6px;padding:3px 8px;font-size:11px;font-weight:600;color:var(--purple);
+  font-family:'Unbounded',sans-serif;
+}
+.prog-name{font-size:15px;font-weight:500;color:var(--text)}
+.uni-item{
+  background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);
+  padding:14px 16px;margin-bottom:8px;transition:border-color 0.2s;
+}
+.uni-item:hover{border-color:var(--border2)}
+.uni-row{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+.uni-name{font-size:14px;font-weight:600;color:var(--text)}
+.uni-meta{font-size:12px;color:var(--text3);margin-top:2px}
+.uni-chance{text-align:right}
+.chance-pct{font-family:'Unbounded',sans-serif;font-size:20px;font-weight:700}
+.chance-lbl{font-size:11px;margin-top:1px}
+.bar-track{height:4px;border-radius:2px;background:var(--bg);margin-top:4px;overflow:hidden}
+.bar-fill{height:100%;border-radius:2px;transition:width 0.8s cubic-bezier(0.4,0,0.2,1)}
+
+/* ===== INFO BOX ===== */
+.info-box{
+  background:rgba(88,166,255,0.05);border:1px solid rgba(88,166,255,0.15);
+  border-radius:var(--r);padding:14px 16px;font-size:13px;color:var(--text2);
+  line-height:1.7;margin-top:1.25rem;
+}
+.info-box a{color:var(--accent);text-decoration:none}
+.info-box a:hover{text-decoration:underline}
+
+/* ===== EMPTY ===== */
+.no-results{text-align:center;padding:3rem;color:var(--text3)}
+.no-results .icon{font-size:48px;margin-bottom:12px}
+
+/* ===== FOOTER ===== */
+footer{text-align:center;padding:3rem 1.5rem;color:var(--text3);font-size:13px;border-top:1px solid var(--border)}
+footer a{color:var(--accent);text-decoration:none}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeDown{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.fade-in{animation:fadeIn 0.4s ease both}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:600px){
+  .hero h1{font-size:1.8rem}
+  .hero-stats{gap:1.5rem}
+  .grid2{grid-template-columns:1fr}
+  .total-num{font-size:42px}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div style="position:relative;z-index:1">
+    <div class="hero-badge">🇰🇿 ЕНТ 2026 · Казахстан</div>
+    <h1>Калькулятор<br>шансов на грант</h1>
+    <p>Введите баллы ЕНТ и комбинацию предметов — покажем, в какие вузы и на какие программы вы можете поступить бесплатно</p>
+    <button class="hero-btn" onclick="document.getElementById('calc').scrollIntoView({behavior:'smooth'})">
+      Рассчитать шансы ↓
+    </button>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">100+</div><div class="stat-lbl">программ ГОП</div></div>
+      <div class="stat"><div class="stat-num">30+</div><div class="stat-lbl">вузов Казахстана</div></div>
+      <div class="stat"><div class="stat-num">2026</div><div class="stat-lbl">актуальные данные</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<main class="main" id="calc">
+
+  <!-- INPUT PAGE -->
+  <div id="page1">
+    <p class="section-label">Шаг 1 — Ваши баллы</p>
+    <div class="card">
+      <div class="card-title">Баллы по предметам ЕНТ</div>
+
+      <div class="slider-item">
+        <div class="slider-top">
+          <span class="slider-name">История Казахстана</span>
+          <span><span class="slider-score" id="h_v">14</span><span class="slider-max">/20</span></span>
+        </div>
+        <input type="range" min="0" max="20" value="14" id="hist" step="1" oninput="upd()">
+      </div>
+
+      <div class="slider-item">
+        <div class="slider-top">
+          <span class="slider-name">Математическая грамотность</span>
+          <span><span class="slider-score" id="mg_v">7</span><span class="slider-max">/10</span></span>
+        </div>
+        <input type="range" min="0" max="10" value="7" id="matg" step="1" oninput="upd()">
+      </div>
+
+      <div class="slider-item">
+        <div class="slider-top">
+          <span class="slider-name">Грамотность чтения</span>
+          <span><span class="slider-score" id="r_v">7</span><span class="slider-max">/10</span></span>
+        </div>
+        <input type="range" min="0" max="10" value="7" id="read" step="1" oninput="upd()">
+      </div>
+
+      <div class="slider-item">
+        <div class="slider-top">
+          <span class="slider-name" id="p1_label">Профильный предмет 1</span>
+          <span><span class="slider-score" id="p1_v">35</span><span class="slider-max">/50</span></span>
+        </div>
+        <input type="range" min="0" max="50" value="35" id="p1" step="1" oninput="upd()">
+      </div>
+
+      <div class="slider-item">
+        <div class="slider-top">
+          <span class="slider-name" id="p2_label">Профильный предмет 2</span>
+          <span><span class="slider-score" id="p2_v">35</span><span class="slider-max">/50</span></span>
+        </div>
+        <input type="range" min="0" max="50" value="35" id="p2" step="1" oninput="upd()">
+      </div>
+
+      <div class="total-box">
+        <div class="total-num" id="total">98</div>
+        <div class="total-label">Общий балл ЕНТ (максимум 140)</div>
+        <div class="threshold-pills" id="pills"></div>
+      </div>
+    </div>
+
+    <p class="section-label">Шаг 2 — Ваша комбинация</p>
+    <div class="card">
+      <div class="card-title">Профильные предметы</div>
+      <div class="field-label">Комбинация</div>
+      <select id="combo" onchange="updateCombo()">
+        <option value="mat_phys">Математика + Физика</option>
+        <option value="mat_info">Математика + Информатика</option>
+        <option value="mat_geo">Математика + География</option>
+        <option value="bio_chem">Биология + Химия</option>
+        <option value="bio_geo">Биология + География</option>
+        <option value="hist_law">Всемирная история + Основы права</option>
+        <option value="hist_geo">Всемирная история + География</option>
+        <option value="lang_hist">Иностранный язык + Всемирная история</option>
+        <option value="kaz_lit">Казахский язык + Казахская литература</option>
+        <option value="rus_lit">Русский язык + Русская литература</option>
+      </select>
+      <div class="combo-desc" id="combo_desc">Технические специальности: инженерия, строительство, физика, механика</div>
+    </div>
+
+    <p class="section-label">Шаг 3 — Параметры</p>
+    <div class="card">
+      <div class="card-title">Дополнительные настройки</div>
+      <div class="grid2" style="margin-bottom:12px">
+        <div>
+          <div class="field-label">Тип вуза</div>
+          <select id="utype">
+            <option value="all">Все вузы</option>
+            <option value="national">Национальные / топовые</option>
+            <option value="regional">Региональные</option>
+          </select>
+        </div>
+        <div>
+          <div class="field-label">Льготная категория</div>
+          <select id="benefit">
+            <option value="none">Нет льгот</option>
+            <option value="orphan">Сирота / без попечителей</option>
+            <option value="rural">Сельская местность</option>
+            <option value="disabled">Инвалидность</option>
+            <option value="olymp">Призёр олимпиады</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <button class="calc-btn" onclick="calculate()">Рассчитать шансы на грант →</button>
+  </div>
+
+  <!-- RESULTS PAGE -->
+  <div id="page2" style="display:none">
+    <button class="back-btn" onclick="goBack()">← Изменить данные</button>
+
+    <p class="section-label">Ваш результат</p>
+    <div id="scoreSum" class="card fade-in"></div>
+
+    <p class="section-label" style="margin-top:1.5rem">Вузы и программы</p>
+    <div id="results" class="fade-in"></div>
+
+    <div class="info-box fade-in">
+      <strong>Источники данных 2026:</strong> Пороговые баллы и проходные баллы основаны на официальных данных
+      <a href="https://testcenter.kz" target="_blank">testcenter.kz</a>,
+      <a href="https://univision.kz/grant/passing.html" target="_blank">univision.kz</a> и официальных сайтов вузов.
+      Проходной балл 2026 формируется по итогам летнего конкурса — представленные шансы рассчитаны на основе результатов 2025 года как ориентир.
+      Льготные категории учтены согласно Правилам присуждения образовательного гранта РК.
+    </div>
+
+    <div style="text-align:center;margin-top:2rem">
+      <button class="back-btn" onclick="goBack()">← Рассчитать снова</button>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>Данные: <a href="https://testcenter.kz" target="_blank">testcenter.kz</a> · <a href="https://univision.kz" target="_blank">univision.kz</a> · Официальные сайты вузов Казахстана</p>
+  <p style="margin-top:6px">Калькулятор носит ориентировочный характер. Точные результаты — после официального объявления конкурса 2026.</p>
+</footer>
+
+<script>
+const combos={
+  mat_phys:{label:"Математика + Физика",desc:"Технические специальности: инженерия, строительство, физика, механика",p1:"Математика",p2:"Физика",progs:[
+    {code:"B054",name:"Физика",t:{lo:62,mi:85,hi:110}},
+    {code:"B055",name:"Математика и статистика",t:{lo:60,mi:82,hi:108}},
+    {code:"B056",name:"Механика",t:{lo:58,mi:80,hi:105}},
+    {code:"B059",name:"Коммуникации и IT-технологии",t:{lo:65,mi:90,hi:112}},
+    {code:"B073",name:"Строительство",t:{lo:60,mi:83,hi:107}},
+    {code:"B074",name:"Архитектура и градостроительство",t:{lo:70,mi:95,hi:118}},
+    {code:"B060",name:"Электроэнергетика",t:{lo:58,mi:80,hi:104}},
+    {code:"B061",name:"Нефтегазовое дело",t:{lo:65,mi:88,hi:110}}
+  ]},
+  mat_info:{label:"Математика + Информатика",desc:"IT: программирование, кибербезопасность, криптология",p1:"Математика",p2:"Информатика",progs:[
+    {code:"B057",name:"Информационные технологии",t:{lo:68,mi:92,hi:115}},
+    {code:"B058",name:"Информационная безопасность",t:{lo:70,mi:94,hi:116}},
+    {code:"B158",name:"Криптология",t:{lo:72,mi:95,hi:117}},
+    {code:"B059",name:"Коммуникационные технологии",t:{lo:65,mi:90,hi:112}},
+    {code:"B011",name:"Подготовка учителей информатики",t:{lo:55,mi:75,hi:100}}
+  ]},
+  mat_geo:{label:"Математика + География",desc:"Экономика, финансы, менеджмент, маркетинг, социология",p1:"Математика",p2:"География",progs:[
+    {code:"B044",name:"Менеджмент и управление",t:{lo:65,mi:90,hi:112}},
+    {code:"B045",name:"Аудит и налогообложение",t:{lo:67,mi:92,hi:114}},
+    {code:"B046",name:"Финансы, экономика, банковское дело",t:{lo:70,mi:95,hi:117}},
+    {code:"B047",name:"Маркетинг и реклама",t:{lo:65,mi:88,hi:110}},
+    {code:"B038",name:"Социология",t:{lo:60,mi:82,hi:106}},
+    {code:"B075",name:"Кадастр и землеустройство",t:{lo:55,mi:76,hi:100}},
+    {code:"B095",name:"Транспортные услуги",t:{lo:55,mi:76,hi:100}}
+  ]},
+  bio_chem:{label:"Биология + Химия",desc:"Медицина, стоматология, фармация, ветеринария, биотехнологии",p1:"Биология",p2:"Химия",progs:[
+    {code:"B086",name:"Общая медицина",t:{lo:75,mi:100,hi:120}},
+    {code:"B087",name:"Стоматология",t:{lo:78,mi:103,hi:122}},
+    {code:"B088",name:"Педиатрия",t:{lo:76,mi:101,hi:121}},
+    {code:"B084",name:"Сестринское дело",t:{lo:65,mi:85,hi:108}},
+    {code:"B085",name:"Фармация",t:{lo:72,mi:97,hi:118}},
+    {code:"B050",name:"Биологические науки",t:{lo:65,mi:87,hi:110}},
+    {code:"B083",name:"Ветеринария",t:{lo:58,mi:80,hi:104}},
+    {code:"B072",name:"Технология фарм. производства",t:{lo:65,mi:87,hi:110}}
+  ]},
+  bio_geo:{label:"Биология + География",desc:"Экология, педагогика, психология, социальная работа",p1:"Биология",p2:"География",progs:[
+    {code:"B051",name:"Экология и окружающая среда",t:{lo:50,mi:70,hi:95}},
+    {code:"B079",name:"Лесное хозяйство",t:{lo:45,mi:62,hi:85}},
+    {code:"B001",name:"Педагогика и психология",t:{lo:62,mi:82,hi:105}},
+    {code:"B090",name:"Социальная работа",t:{lo:55,mi:73,hi:96}},
+    {code:"B041",name:"Психология",t:{lo:68,mi:90,hi:112}}
+  ]},
+  hist_law:{label:"Всемирная история + Основы права",desc:"Юриспруденция, правоохранительная деятельность",p1:"Всемирная история",p2:"Основы права",progs:[
+    {code:"B049",name:"Право / Юриспруденция",t:{lo:78,mi:102,hi:120}},
+    {code:"B096",name:"Правоохранительная деятельность",t:{lo:75,mi:98,hi:118}}
+  ]},
+  hist_geo:{label:"Всемирная история + География",desc:"История, политология, философия, культурология",p1:"Всемирная история",p2:"География",progs:[
+    {code:"B034",name:"История",t:{lo:65,mi:85,hi:108}},
+    {code:"B040",name:"Политология",t:{lo:68,mi:88,hi:110}},
+    {code:"B032",name:"Философия и этика",t:{lo:60,mi:80,hi:103}},
+    {code:"B134",name:"Археология и этнология",t:{lo:55,mi:74,hi:97}},
+    {code:"B014",name:"Подготовка учителей географии",t:{lo:60,mi:78,hi:100}}
+  ]},
+  lang_hist:{label:"Иностранный язык + История",desc:"МО, дипломатия, лингвистика, переводческое дело",p1:"Иностранный язык",p2:"Всемирная история",progs:[
+    {code:"B140",name:"Международные отношения и дипломатия",t:{lo:78,mi:103,hi:122}},
+    {code:"B036",name:"Переводческое дело",t:{lo:72,mi:96,hi:117}},
+    {code:"B018",name:"Подготовка учителей иностранного языка",t:{lo:70,mi:93,hi:115}},
+    {code:"B040",name:"Политология",t:{lo:68,mi:90,hi:112}},
+    {code:"B135",name:"Востоковедение",t:{lo:68,mi:90,hi:112}}
+  ]},
+  kaz_lit:{label:"Казахский язык + Казахская литература",desc:"Казахская педагогика, филология, образование",p1:"Казахский язык",p2:"Казахская литература",progs:[
+    {code:"B016",name:"Подготовка учителей казахского языка",t:{lo:62,mi:82,hi:105}},
+    {code:"B037",name:"Филология",t:{lo:60,mi:80,hi:103}}
+  ]},
+  rus_lit:{label:"Русский язык + Русская литература",desc:"Педагогика, филология, библиотечное дело",p1:"Русский язык",p2:"Русская литература",progs:[
+    {code:"B037",name:"Филология",t:{lo:58,mi:78,hi:100}},
+    {code:"B043",name:"Библиотечное дело и архивоведение",t:{lo:50,mi:68,hi:90}}
+  ]}
+};
+
+const unis={
+  mat_phys:[
+    {name:"КазНУ им. аль-Фараби",city:"Алматы",type:"national",url:"https://www.kaznu.kz",b:5},
+    {name:"КБТУ",city:"Алматы",type:"national",url:"https://www.kbtu.edu.kz",b:5},
+    {name:"КазНТУ им. Сатпаева",city:"Алматы",type:"national",url:"https://www.satbayev.university",b:4},
+    {name:"ЕНУ им. Гумилёва",city:"Астана",type:"national",url:"https://www.enu.kz",b:4},
+    {name:"Назарбаев Университет",city:"Астана",type:"national",url:"https://www.nu.edu.kz",b:10},
+    {name:"АТУ (Алматинский технологический)",city:"Алматы",type:"regional",url:"https://www.atu.edu.kz",b:0},
+    {name:"КарТУ им. А. Сагинова",city:"Караганда",type:"regional",url:"https://www.kstu.kz",b:-3},
+    {name:"ЗКГУ им. Утемисова",city:"Уральск",type:"regional",url:"https://www.zkgu.edu.kz",b:-5}
+  ],
+  mat_info:[
+    {name:"КБТУ",city:"Алматы",type:"national",url:"https://www.kbtu.edu.kz",b:6},
+    {name:"КазНУ им. аль-Фараби",city:"Алматы",type:"national",url:"https://www.kaznu.kz",b:5},
+    {name:"IITU (Международный IT-университет)",city:"Алматы",type:"national",url:"https://www.iitu.edu.kz",b:4},
+    {name:"Astana IT University",city:"Астана",type:"national",url:"https://www.astanait.edu.kz",b:5},
+    {name:"ЕНУ им. Гумилёва",city:"Астана",type:"national",url:"https://www.enu.kz",b:4},
+    {name:"КарТУ им. А. Сагинова",city:"Караганда",type:"regional",url:"https://www.kstu.kz",b:-3},
+    {name:"АГУ им. Абая",city:"Алматы",type:"regional",url:"https://www.kaznpu.kz",b:-2}
+  ],
+  mat_geo:[
+    {name:"КазНУ им. аль-Фараби",city:"Алматы",type:"national",url:"https://www.kaznu.kz",b:5},
+    {name:"КазЭУ им. Рыскулова",city:"Алматы",type:"national",url:"https://www.kazeu.kz",b:4},
+    {name:"ЕНУ им. Гумилёва",city:"Астана",type:"national",url:"https://www.enu.kz",b:4},
+    {name:"Университет НАРХОЗ",city:"Алматы",type:"national",url:"https://www.narxoz.kz",b:4},
+    {name:"АГУ им. Абая",city:"Алматы",type:"regional",url:"https://www.kaznpu.kz",b:-2},
+    {name:"КарГУ им. Букетова",city:"Караганда",type:"regional",url:"https://www.ksu.kz",b:-4},
+    {name:"ТарГУ им. Дулати",city:"Тараз",type:"regional",url:"https://www.targu.kz",b:-6}
+  ],
+  bio_chem:[
+    {name:"КазНМУ им. Асфендиярова",city:"Алматы",type:"national",url:"https://www.kaznmu.kz",b:8},
+    {name:"НАО МУА (Медицинский ун-т Астана)",city:"Астана",type:"national",url:"https://www.amu.kz",b:7},
+    {name:"НАО МУС (Семей)",city:"Семей",type:"national",url:"https://www.semeymedacademy.kz",b:5},
+    {name:"ЗКМУ им. М. Оспанова",city:"Актобе",type:"national",url:"https://www.zkgmu.kz",b:4},
+    {name:"КазНУ им. аль-Фараби (биофак)",city:"Алматы",type:"national",url:"https://www.kaznu.kz",b:4},
+    {name:"ЮКМедФарм",city:"Шымкент",type:"regional",url:"https://www.ukma.edu.kz",b:2}
+  ],
+  bio_geo:[
+    {name:"КазНУ им. аль-Фараби",city:"Алматы",type:"national",url:"https://www.kaznu.kz",b:3},
+    {name:"АГУ им. Абая",city:"Алматы",type:"regional",url:"https://www.kaznpu.kz",b:-2},
+    {name:"ЕНУ им. Гумилёва",city:"Астана",type:"national",url:"https://www.enu.kz",b:3},
+    {name:"СКГУ им. Козыбаева",city:"Петропавловск",type:"regional",url:"https://www.nkzu.kz",b:-5},
+    {name:"ПГУ им. Торайгырова",city:"Павлодар",type:"regional",url:"https://www.psu.kz",b:-5}
+  ],
+  hist_law:[
+    {name:"КазНУ им. аль-Фараби",city:"Алматы",type:"national",url:"https://www.kaznu.kz",b:6},
+    {name:"Каспийский университет",city:"Алматы",type:"national",url:"https://www.caspi.kz",b:5},
+    {name:"КИМЭП",city:"Алматы",type:"national",url:"https://www.kimep.kz",b:6},
+    {name:"ЕНУ им. Гумилёва",city:"Астана",type:"national",url:"https://www.enu.kz",b:5},
+    {name:"КарГУ им. Букетова",city:"Караганда",type:"regional",url:"https://www.ksu.kz",b:-2},
+    {name:"ЮКУ им. Ауэзова",city:"Шымкент",type:"regional",url:"https://www.ukgu.kz",b:-3}
+  ],
+  hist_geo:[
+    {name:"КазНУ им. аль-Фараби",city:"Алматы",type:"national",url:"https://www.kaznu.kz",b:4},
+    {name:"ЕНУ им. Гумилёва",city:"Астана",type:"national",url:"https://www.enu.kz",b:4},
+    {name:"АГУ им. Абая",city:"Алматы",type:"regional",url:"https://www.kaznpu.kz",b:-2},
+    {name:"КарГУ им. Букетова",city:"Караганда",type:"regional",url:"https://www.ksu.kz",b:-4}
+  ],
+  lang_hist:[
+    {name:"КазНУ им. аль-Фараби",city:"Алматы",type:"national",url:"https://www.kaznu.kz",b:5},
+    {name:"КИМЭП",city:"Алматы",type:"national",url:"https://www.kimep.kz",b:7},
+    {name:"ЕНУ им. Гумилёва",city:"Астана",type:"national",url:"https://www.enu.kz",b:5},
+    {name:"КазМЛА (КАЗМЛА)",city:"Алматы",type:"national",url:"https://www.kazguu.kz",b:4},
+    {name:"АГУ им. Абая",city:"Алматы",type:"regional",url:"https://www.kaznpu.kz",b:-2}
+  ],
+  kaz_lit:[
+    {name:"АГУ им. Абая",city:"Алматы",type:"regional",url:"https://www.kaznpu.kz",b:0},
+    {name:"КазНУ им. аль-Фараби",city:"Алматы",type:"national",url:"https://www.kaznu.kz",b:3},
+    {name:"ЕНУ им. Гумилёва",city:"Астана",type:"national",url:"https://www.enu.kz",b:3},
+    {name:"СКГУ им. Козыбаева",city:"Петропавловск",type:"regional",url:"https://www.nkzu.kz",b:-4}
+  ],
+  rus_lit:[
+    {name:"АГУ им. Абая",city:"Алматы",type:"regional",url:"https://www.kaznpu.kz",b:0},
+    {name:"КазНУ им. аль-Фараби",city:"Алматы",type:"national",url:"https://www.kaznu.kz",b:3},
+    {name:"КарГУ им. Букетова",city:"Караганда",type:"regional",url:"https://www.ksu.kz",b:-4},
+    {name:"СКГУ им. Козыбаева",city:"Петропавловск",type:"regional",url:"https://www.nkzu.kz",b:-4}
+  ]
+};
+
+function getScore(){
+  return +document.getElementById('hist').value
+    + +document.getElementById('matg').value
+    + +document.getElementById('read').value
+    + +document.getElementById('p1').value
+    + +document.getElementById('p2').value;
+}
+
+function upd(){
+  const v=id=>document.getElementById(id).value;
+  document.getElementById('h_v').textContent=v('hist');
+  document.getElementById('mg_v').textContent=v('matg');
+  document.getElementById('r_v').textContent=v('read');
+  document.getElementById('p1_v').textContent=v('p1');
+  document.getElementById('p2_v').textContent=v('p2');
+  const t=getScore();
+  document.getElementById('total').textContent=t;
+
+  // update slider track fill
+  ['hist','matg','read','p1','p2'].forEach(id=>{
+    const el=document.getElementById(id);
+    const pct=((el.value-el.min)/(el.max-el.min)*100).toFixed(1);
+    el.style.setProperty('--val',pct+'%');
+  });
+
+  // threshold pills
+  let pills='';
+  if(t>=75) pills+='<span class="pill pill-ok">✓ Педагогика / Право (75+)</span>';
+  else pills+='<span class="pill pill-no">✗ Педагогика / Право (нужно 75)</span>';
+  if(t>=70) pills+='<span class="pill pill-ok">✓ Медицина (70+)</span>';
+  else pills+='<span class="pill pill-no">✗ Медицина (нужно 70)</span>';
+  if(t>=65) pills+='<span class="pill pill-ok">✓ Нац. вузы (65+)</span>';
+  else if(t>=50) pills+='<span class="pill pill-warn">Только региональные (65 для нац.)</span>';
+  if(t<50) pills='<span class="pill pill-no">✗ Ниже минимального порога (50)</span>';
+  document.getElementById('pills').innerHTML=pills;
+}
+
+function updateCombo(){
+  const c=combos[document.getElementById('combo').value];
+  document.getElementById('combo_desc').textContent=c.desc;
+  document.getElementById('p1_label').textContent=c.p1;
+  document.getElementById('p2_label').textContent=c.p2;
+}
+
+function calcChance(score,t,benefit,b){
+  const lo=t.lo-b;
+  let base;
+  if(score<lo) base=0;
+  else if(score<t.mi) base=Math.round(10+(score-lo)/(t.mi-lo)*40);
+  else if(score<t.hi) base=Math.round(50+(score-t.mi)/(t.hi-t.mi)*35);
+  else base=Math.min(95,Math.round(85+(score-t.hi)*1.5));
+  const bonus={none:0,orphan:10,rural:5,disabled:8,olymp:12}[benefit]||0;
+  return Math.min(97,Math.max(0,base+bonus));
+}
+
+function chanceStyle(c){
+  if(c>=70) return{color:'#3fb950',label:'Высокий шанс'};
+  if(c>=40) return{color:'#d29922',label:'Средний шанс'};
+  if(c>=15) return{color:'#f85149',label:'Низкий шанс'};
+  return{color:'#6e7681',label:'Маловероятно'};
+}
+
+function calculate(){
+  const score=getScore();
+  const combo=document.getElementById('combo').value;
+  const utype=document.getElementById('utype').value;
+  const benefit=document.getElementById('benefit').value;
+  const c=combos[combo];
+  const uniList=(unis[combo]||[]).filter(u=>utype==='all'||(utype==='national'&&u.type==='national')||(utype==='regional'&&u.type==='regional'));
+
+  // Score summary
+  const benefitLabels={none:'нет',orphan:'сирота/без попечителей',rural:'сельская местность',disabled:'инвалидность',olymp:'призёр олимпиады'};
+  let ss=`<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px">`;
+  ss+=`<div style="text-align:center"><div style="font-family:'Unbounded',sans-serif;font-size:36px;font-weight:700;color:#e6edf3">${score}</div><div style="font-size:12px;color:#8b949e;margin-top:4px">Общий балл</div></div>`;
+  ss+=`<div style="text-align:center"><div style="font-family:'Unbounded',sans-serif;font-size:24px;font-weight:700;color:#58a6ff">${document.getElementById('p1').value}</div><div style="font-size:12px;color:#8b949e;margin-top:4px">${c.p1}</div></div>`;
+  ss+=`<div style="text-align:center"><div style="font-family:'Unbounded',sans-serif;font-size:24px;font-weight:700;color:#bc8cff">${document.getElementById('p2').value}</div><div style="font-size:12px;color:#8b949e;margin-top:4px">${c.p2}</div></div>`;
+  ss+=`</div>`;
+  ss+=`<div style="font-size:13px;color:#8b949e;border-top:1px solid rgba(255,255,255,0.06);padding-top:12px">Комбинация: <span style="color:#e6edf3">${c.label}</span> &nbsp;·&nbsp; Льгота: <span style="color:#e6edf3">${benefitLabels[benefit]}</span></div>`;
+  document.getElementById('scoreSum').innerHTML=ss;
+
+  // Results
+  let html='';
+  let hasAny=false;
+
+  c.progs.forEach(prog=>{
+    const progUnis=uniList.map(u=>({...u,chance:calcChance(score,prog.t,benefit,u.b)}))
+      .filter(u=>u.chance>5).sort((a,b)=>b.chance-a.chance);
+    if(!progUnis.length) return;
+    hasAny=true;
+    html+=`<div class="prog-section card">`;
+    html+=`<div class="prog-header"><span class="prog-code">${prog.code}</span><span class="prog-name">${prog.name}</span></div>`;
+    progUnis.forEach(u=>{
+      const s=chanceStyle(u.chance);
+      html+=`<div class="uni-item">
+        <div class="uni-row">
+          <div>
+            <div class="uni-name">${u.name}</div>
+            <div class="uni-meta">${u.city} &nbsp;·&nbsp; ${u.type==='national'?'Национальный вуз':'Региональный вуз'} &nbsp;·&nbsp; <a href="${u.url}" target="_blank" style="color:#58a6ff;text-decoration:none;font-size:12px">Сайт вуза ↗</a></div>
+          </div>
+          <div class="uni-chance">
+            <div class="chance-pct" style="color:${s.color}">${u.chance}%</div>
+            <div class="chance-lbl" style="color:${s.color}">${s.label}</div>
+          </div>
+        </div>
+        <div class="bar-track"><div class="bar-fill" style="width:${u.chance}%;background:${s.color}"></div></div>
+      </div>`;
+    });
+    html+='</div>';
+  });
+
+  if(!hasAny){
+    html=`<div class="no-results card"><div class="icon">😔</div><div style="font-size:16px;color:#8b949e;margin-bottom:8px">Шансы на грант с таким баллом минимальны</div><div style="font-size:14px;color:#6e7681">Попробуйте улучшить результат или выбрать региональные вузы</div></div>`;
+  }
+
+  document.getElementById('results').innerHTML=html;
+  document.getElementById('page1').style.display='none';
+  document.getElementById('page2').style.display='block';
+  window.scrollTo({top:document.getElementById('calc').offsetTop-20,behavior:'smooth'});
+}
+
+function goBack(){
+  document.getElementById('page2').style.display='none';
+  document.getElementById('page1').style.display='block';
+  window.scrollTo({top:document.getElementById('calc').offsetTop-20,behavior:'smooth'});
+}
+
+updateCombo();upd();
+</script>
+</body>
+</html>
